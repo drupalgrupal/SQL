@@ -25,7 +25,7 @@ Each email shows the database, who created it, the SQL Server version name and n
 
 ## Install
 
-1. Download and open the `[NewDatabaseAlert_Install.sql](https://github.com/drupalgrupal/SQL/blob/main/New%20Database%20Alert%20installer.sql)` and review the settings in section 1. Set `@Recipients` at minimum.
+1. Download and open the [NewDatabaseAlert_Install.sql](https://github.com/drupalgrupal/SQL/blob/main/New%20Database%20Alert%20installer.sql) and review the settings in section 1. Set `@Recipients` at minimum.
 2. Run it as is. With all three action flags at 0 it changes nothing; it reports the current state and lists the user databases.
 3. Set the three action flags in section 2 to 1 and run it again.
 4. Preview what would be reported, without sending anything:
