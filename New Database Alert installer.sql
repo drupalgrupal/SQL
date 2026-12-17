@@ -1,4 +1,5 @@
 /*
+README: https://github.com/drupalgrupal/SQL/blob/main/New%20Database%20Alert%20README.md
 ===============================================================================
  New Database Alert - installer
 ===============================================================================
