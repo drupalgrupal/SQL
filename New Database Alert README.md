@@ -11,7 +11,7 @@ Email alert when a new database is created or restored on a SQL Server instance,
 | Table | `dbo.NewDatabaseAlertLog` | One row per database already reported. Existing databases are recorded as a baseline at install, so they are not emailed. |
 | Procedure | `dbo.usp_NewDatabaseAlert` | Builds and sends the email. Run by hand it only previews. |
 | Server trigger | `trg_NewDatabaseAlert` | Emails immediately on `CREATE DATABASE` (including `FOR ATTACH`) when the creator is a sysadmin. |
-| Agent job | `DBA - New Database Alert` | Runs every 5 minutes. Covers `RESTORE DATABASE`, creators who are not sysadmin, and retries after a mail failure. |
+| Agent job | `DBA - New Database Alert` | Runs every 10 minutes. Covers `RESTORE DATABASE`, creators who are not sysadmin, and retries after a mail failure. |
 
 Each email shows the database, who created it, the SQL Server version name and number, and the instance type (standalone, clustered or AG cluster). The follow-up step to add the database to the availability group appears only when Always On Availability Groups is enabled on the instance. Emails are sent as HTML so Outlook keeps each detail on its own line.
 
@@ -45,7 +45,7 @@ Each email shows the database, who created it, the SQL Server version name and n
 | `@AvailabilityGroupName` | `NULL` | Optional. Named in the follow-up step when set; must match an availability group on the instance. |
 | `@CustomMessage` | `NULL` | Optional. Text added at the end of every alert email. |
 | `@JobName` | `DBA - New Database Alert` | |
-| `@JobIntervalMinutes` | `5` | 1 to 60. |
+| `@JobIntervalMinutes` | `10` | 1 to 60. |
 
 Action flags: `@CreateTableAndProcedure`, `@CreateTrigger`, `@CreateAgentJob`. All default to 0.
 
